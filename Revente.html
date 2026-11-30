@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Revente">
+<meta name="theme-color" content="#000000">
+<title>Revente</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--s1:#141416;--s2:#1f1f22;--tx:#fff;--mu:#8e8e93;--ln:#2a2a2d;--ok:#d9d9dc;--bad:#ff6b6b;--ac:#c9ad7f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#000 radial-gradient(130% 55% at 50% 0,#232327 0,#000 72%) fixed no-repeat}
+html,body{margin:0;color:var(--tx);font-family:Manrope,system-ui,-apple-system,sans-serif}
+body{min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+button,input{font:inherit;color:inherit}
+main{max-width:520px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.01em;margin:0}
+.dt{margin:4px 0 0;font-size:13px;color:var(--mu);text-transform:capitalize}
+h2{font-size:22px;font-weight:600;margin:6px 0 16px}
+.lk{background:none;border:0;color:var(--mu);font-size:13px;padding:8px 0}
+.m{padding:22px;margin-bottom:12px;background:linear-gradient(160deg,#1b1b1e,#101012);border:1px solid var(--ln);border-radius:22px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g .m{margin:0;padding:18px}
+.n.ac{color:var(--ac)}
+.bar{height:6px;border-radius:3px;margin-top:16px;background:linear-gradient(90deg,var(--ac) 60%,#4a4a50 60%)}
+.lb{margin:0 0 6px;font-size:14px;color:var(--mu)}
+.n{margin:0;font-size:clamp(44px,15vw,64px);font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.n.neg{color:var(--bad)}
+.sub{margin:12px 0 0;font-size:13px;color:var(--mu);display:flex;gap:18px;flex-wrap:wrap}
+.sub b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.g .n{font-size:clamp(24px,7.5vw,32px)}
+.tap{background:none;border:0;padding:0;text-align:left;width:100%;cursor:pointer}
+.chip{border:1px solid var(--ln);background:none;border-radius:99px;padding:8px 14px;font-size:13px;color:var(--ok);margin-top:14px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:18px;width:100%;background:linear-gradient(160deg,#1b1b1e,#101012);text-align:left;margin-bottom:10px}
+.th{width:58px;height:58px;border-radius:12px;background:var(--s2);object-fit:cover;flex:none;display:grid;place-items:center;color:var(--mu);font-size:20px}
+.ri{flex:1;min-width:0}
+.ri b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri span{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.st{font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.st.on{background:var(--tx);color:#000;border-color:var(--tx)}
+.empty{color:var(--mu);padding:40px 0;text-align:center;font-size:15px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,11,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);display:flex;justify-content:space-around;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;border:0;color:var(--mu);font-size:13px;padding:12px 18px}
+nav button.on{color:var(--tx);font-weight:600}
+nav .plus{width:54px;height:54px;border-radius:50%;background:var(--tx);color:#000;font-size:30px;font-weight:300;padding:0;line-height:1;transition:transform .15s}
+nav .plus:active{transform:scale(.92)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+#ov.on{opacity:1;pointer-events:auto}
+#sh{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--s1);border-radius:22px 22px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:11;max-width:560px;margin:0 auto}
+#sh.on{transform:none}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--ln);margin:0 auto 14px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:14px}
+input{display:block;width:100%;margin-top:6px;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;font-size:16px;outline:none}
+input:focus{border-color:var(--mu)}
+input[readonly]{color:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;border-radius:14px;padding:15px;font-weight:600;font-size:16px;border:1px solid var(--ln);background:var(--s2);margin-top:10px;cursor:pointer}
+.btn.pri{background:var(--tx);color:#000;border-color:var(--tx)}
+.btn.dg{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:4px}
+.pv{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.kv span:first-child{color:var(--mu)}
+.kv span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:30;display:flex;flex-direction:column;justify-content:center;padding:30px;max-width:420px;margin:0 auto}
+#lock.off{display:none}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--tx);color:#000;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hs{display:flex;gap:22px;margin:6px 0 4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lock"></div>
+<main id="app"></main>
+<nav id="nav">
+<button data-a="tab" data-id="home">Accueil</button>
+<button data-a="tab" data-id="items">Articles</button>
+<button class="plus" data-a="add" aria-label="Ajouter un article">+</button>
+<button data-a="tab" data-id="hist">Ventes</button>
+</nav>
+<div id="ov" data-a="close"></div>
+<div id="sh"></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),K='revente_v1';
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{base:0,pay:0,pin:null,items:[]};
+let view='home',tmpPhoto=null,editId=null,shown={d:0,c:0,p:0};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Stockage plein : retire des photos')}};
+const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n||0);
+const r2=n=>Math.round(n*100)/100;
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fdate=d=>d?new Date(d).toLocaleDateString('fr-FR'):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* Calculs */
+const paidTotal=()=>r2((S.pays||[]).reduce((t,p)=>t+p.amount,0));
+function calc(){
+ const stock=S.items.filter(i=>i.status==='EN VENTE'),sold=S.items.filter(i=>i.status==='VENDU');
+ const sum=(a,f)=>r2(a.reduce((t,i)=>t+f(i),0));
+ const profit=sum(sold,i=>i.profit),partner=sum(sold,i=>i.partner),mine=sum(sold,i=>i.mine);
+ const paid=paidTotal();
+ return{stock,sold,profit,partner,mine,paid,debt:Math.max(0,S.debt||0),capital:r2(S.base-sum(stock,i=>i.buy)+mine)};
+}
+
+/* Sécurité : code d'accès */
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rv:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function showLock(){
+ const setup=!S.pin;
+ $('#lock').classList.remove('off');
+ $('#lock').innerHTML=`<h2>${setup?'Crée ton code':'Entre ton code'}</h2><label>${setup?'Choisis un code de 4 à 8 chiffres':'Code'}<input id="p1" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>${setup?'<label>Confirme le code<input id="p2" type="password" inputmode="numeric" autocomplete="off" maxlength="8"></label>':''}<div class="err" id="pe"></div><button class="btn pri" data-a="unlock">${setup?'Créer le code':'Déverrouiller'}</button>`;
+}
+async function unlock(){
+ const p=$('#p1').value,e=$('#pe');
+ if(!S.pin){
+  if(!/^\d{4,8}$/.test(p))return e.textContent='Le code doit contenir 4 à 8 chiffres.';
+  if(p!==$('#p2').value)return e.textContent='Les deux codes sont différents.';
+  S.pin=await hash(p);save();
+ }else if(await hash(p)!==S.pin){$('#p1').value='';return e.textContent='Code incorrect.'}
+ $('#lock').classList.add('off');$('#lock').innerHTML='';render();
+}
+
+/* Feuille modale */
+function sheet(h){$('#sh').innerHTML='<div class="grab"></div>'+h;$('#ov').classList.add('on');$('#sh').classList.add('on')}
+function closeSheet(){$('#ov').classList.remove('on');$('#sh').classList.remove('on')}
+
+/* Animation des compteurs */
+function count(id,to,key){
+ const el=$('#'+id);if(!el)return;const from=shown[key]||0,t0=performance.now();
+ el.classList.toggle('neg',to<0);shown[key]=to;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||from===to){el.textContent=eur(to);return}
+ (function f(t){const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=eur(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else el.textContent=eur(to)})(t0);
+}
+
+/* Vues */
+function render(){
+ document.querySelectorAll('#nav [data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id===view));
+ const c=calc(),a=$('#app');
+ if(view==='home'){
+  a.innerHTML=`<header><div><h1>Revente</h1><p class="dt">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p></div><button class="lk" data-a="lock">Verrouiller</button></header>
+  <section class="m"><p class="lb">Dette envers mon associé</p><p class="n" id="nd"></p><p class="sub"><span>Déjà remboursé <b>${eur(c.paid)}</b><button class="lk" style="padding:6px 0 6px 10px;text-decoration:underline" data-a="editpaid">Modifier</button></span></p><button class="chip" data-a="pay">Enregistrer un remboursement</button></section>
+  <section class="m"><button class="tap" data-a="base"><p class="lb">Capital actuel</p><p class="n" id="nc"></p></button><p class="sub"><span><b>${c.stock.length}</b> article${c.stock.length>1?'s':''} en vente</span><span>Capital de départ : <b>${eur(S.base)}</b></span></p></section>
+  <section class="m"><p class="lb">Bénéfices générés</p><p class="n" id="np"></p><p class="sub"><span>Moi (60 %) <b>${eur(c.mine)}</b></span><span>Associé (40 %) <b>${eur(c.partner)}</b></span></p><div class="bar"></div></section>
+  <div class="g"><section class="m"><p class="lb">Chiffre d’affaires</p><p class="n" id="nr"></p></section>
+  <section class="m"><p class="lb">Ma part (60 %)</p><p class="n ac" id="nm"></p></section></div>`;
+  count('nd',c.debt,'d');count('nc',c.capital,'c');count('np',c.profit,'p');
+  count('nr',r2(c.sold.reduce((t,i)=>t+i.sold,0)),'r');count('nm',c.mine,'m');
+ }else if(view==='items'){
+  const l=[...S.items].sort((x,y)=>(x.status===y.status?0:x.status==='EN VENTE'?-1:1)||String(y.date).localeCompare(x.date));
+  a.innerHTML=`<header><h1>Mes articles</h1></header>`+(l.length?l.map(i=>`<button class="row" data-a="open" data-id="${i.id}">${thumb(i)}<div class="ri"><b>${esc(i.name)}</b><span>Achat ${eur(i.buy)} · Vente ${eur(i.status==='VENDU'?i.sold:i.list)}</span><br><span>${i.status==='VENDU'?'Bénéfice réel':'Bénéfice estimé'} ${eur(i.status==='VENDU'?i.profit:r2(i.list-i.buy))}</span></div><span class="st ${i.status==='EN VENTE'?'on':''}">${i.status}</span></button>`).join(''):'<p class="empty">Aucun article pour l’instant.<br>Touche + pour ajouter le premier.</p>');
+ }else{
+  const l=[...c.sold].sort((x,y)=>String(y.soldDate).localeCompare(x.soldDate));
+  a.innerHTML=`<header><h1>Historique des ventes</h1></header>`+(l.length?`<div class="hs"><div class="sub"><span>Ventes <b>${l.length}</b></span><span>Bénéfice <b>${eur(c.profit)}</b></span></div></div>`+l.map(i=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(i.name)}</b><span class="lb" style="margin:0">${fdate(i.soldDate)}</span></div><div class="kv"><span>Prix d’achat</span><span>${eur(i.buy)}</span></div><div class="kv"><span>Prix de vente réel</span><span>${eur(i.sold)}</span></div><div class="kv"><span>Bénéfice réalisé</span><span>${eur(i.profit)}</span></div><div class="kv"><span>Part associé (40 %)</span><span>${eur(i.partner)}</span></div><div class="kv" style="border:0"><span>Ma part (60 %)</span><span>${eur(i.mine)}</span></div></div>`).join(''):'<p class="empty">Aucune vente enregistrée.<br>Valide une vente depuis la fiche d’un article.</p>');
+ }
+}
+const thumb=i=>i.photo?`<img class="th" src="${i.photo}" alt="">`:`<div class="th">${esc((i.name||'?')[0].toUpperCase())}</div>`;
+
+/* Formulaire article */
+function formH(it){
+ it=it||{};tmpPhoto=it.photo||null;editId=it.id||null;
+ return `<h2>${it.id?'Modifier l’article':'Nouvel article'}</h2>
+ <label>Nom de l’article<input id="fn" value="${esc(it.name||'')}" autocomplete="off"></label>
+ <div class="two"><label>Prix d’achat (€)<input id="fb" inputmode="decimal" value="${it.buy??''}"></label><label>Prix de mise en vente (€)<input id="fl" inputmode="decimal" value="${it.list??''}"></label></div>
+ <label>Bénéfice estimé<input id="fp" readonly></label>
+ <label>Date d’achat<input id="fd" type="date" value="${it.date||today()}"></label>
+ <label>Photo (facultative)<input id="ff" type="file" accept="image/*"></label>
+ <img id="fv" class="pv" alt="" ${it.photo?`src="${it.photo}"`:'hidden'}>
+ <div class="err" id="fe"></div><button class="btn pri" data-a="saveitem">Enregistrer</button>`;
+}
+function bindForm(){
+ const up=()=>{const b=num($('#fb').value),l=num($('#fl').value);$('#fp').value=b!==null&&l!==null?eur(r2(l-b)):'—'};
+ $('#fb').oninput=$('#fl').oninput=up;up();
+ $('#ff').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpPhoto=c.toDataURL('image/jpeg',.72);const v=$('#fv');v.src=tmpPhoto;v.hidden=false};im.src=r.result};r.readAsDataURL(f)};
+}
+function saveItem(){
+ const name=$('#fn').value.trim(),buy=num($('#fb').value),list=num($('#fl').value),date=$('#fd').value,e=$('#fe');
+ if(!name)return e.textContent='Indique le nom de l’article.';
+ if(buy===null||buy<0)return e.textContent='Prix d’achat invalide.';
+ if(list===null||list<0)return e.textContent='Prix de mise en vente invalide.';
+ if(!date)return e.textContent='Indique la date d’achat.';
+ if(editId){const i=S.items.find(x=>x.id===editId);if(!i||i.status!=='EN VENTE')return closeSheet();Object.assign(i,{name,buy,list,date,photo:tmpPhoto})}
+ else S.items.push({id:uid(),name,buy,list,date,photo:tmpPhoto,status:'EN VENTE'});
+ save();closeSheet();render();toast(editId?'Article modifié':'Article ajouté');
+}
+
+/* Fiche, vente, suppression */
+function detail(id){
+ const i=S.items.find(x=>x.id===id);if(!i)return;const sold=i.status==='VENDU';
+ sheet(`${i.photo?`<img class="pv" src="${i.photo}" alt="">`:''}<h2>${esc(i.name)}</h2>
+ <div class="kv"><span>Statut</span><span>${i.status}</span></div>
+ <div class="kv"><span>Date d’achat</span><span>${fdate(i.date)}</span></div>
+ <div class="kv"><span>Prix d’achat</span><span>${eur(i.buy)}</span></div>
+ <div class="kv"><span>${sold?'Prix de vente réel':'Prix de mise en vente'}</span><span>${eur(sold?i.sold:i.list)}</span></div>
+ <div class="kv"><span>${sold?'Bénéfice réalisé':'Bénéfice estimé'}</span><span>${eur(sold?i.profit:r2(i.list-i.buy))}</span></div>
+ ${sold?`<div class="kv"><span>Part associé (40 %)</span><span>${eur(i.partner)}</span></div><div class="kv"><span>Ma part (60 %)</span><span>${eur(i.mine)}</span></div><div class="kv"><span>Date de vente</span><span>${fdate(i.soldDate)}</span></div>`:`<button class="btn pri" data-a="sell" data-id="${id}">VALIDER LA VENTE</button><button class="btn" data-a="edit" data-id="${id}">Modifier</button>`}
+ <button class="btn dg" data-a="del" data-id="${id}">Supprimer</button>`);
+}
+function sellSheet(id){
+ const i=S.items.find(x=>x.id===id);if(!i||i.status!=='EN VENTE')return closeSheet();
+ sheet(`<h2>Valider la vente</h2><p class="lb">${esc(i.name)} · acheté ${eur(i.buy)}</p>
+ <label>Prix de vente réellement obtenu (€)<input id="sp" inputmode="decimal" value="${i.list}"></label>
+ <div class="kv"><span>Bénéfice réel</span><span id="s1"></span></div><div class="kv"><span>Part associé (40 %)</span><span id="s2"></span></div><div class="kv"><span>Ma part (60 %)</span><span id="s3"></span></div>
+ <div class="err" id="se"></div><button class="btn pri" id="sb" data-a="sellok" data-id="${id}">Confirmer la vente</button><button class="btn" data-a="close">Annuler</button>`);
+ const up=()=>{const p=num($('#sp').value);if(p===null)return;const pr=r2(p-i.buy),pa=r2(pr*.4);$('#s1').textContent=eur(pr);$('#s2').textContent=eur(pa);$('#s3').textContent=eur(r2(pr-pa))};
+ $('#sp').oninput=up;up();
+}
+function sellOk(id){
+ const i=S.items.find(x=>x.id===id);if(!i||i.status!=='EN VENTE')return closeSheet();
+ const p=num($('#sp').value);if(p===null||p<0)return $('#se').textContent='Prix de vente invalide.';
+ const profit=r2(p-i.buy),partner=r2(profit*.4);
+ Object.assign(i,{status:'VENDU',sold:p,profit,partner,mine:r2(profit-partner),soldDate:today()});S.debt=r2((S.debt||0)+partner);
+ save();closeSheet();render();toast('Vente validée');
+}
+function delSheet(id){
+ const i=S.items.find(x=>x.id===id);if(!i)return;
+ sheet(`<h2>Supprimer cet article ?</h2><p class="lb" style="line-height:1.5">${esc(i.name)}${i.status==='VENDU'?'<br>Cet article est vendu : sa vente sera retirée de l’historique et des compteurs. Sa part associée ('+eur(i.partner)+') sera retirée de la dette ; les remboursements déjà faits sont conservés.':''}<br>Cette action est définitive.</p><button class="btn dg" data-a="delok" data-id="${id}">Supprimer définitivement</button><button class="btn" data-a="close">Annuler</button>`);
+}
+function paySheet(){
+ const c=calc(),d=c.debt,h=[...S.pays].reverse();
+ sheet(`<h2>Remboursement</h2><p class="lb">Dette actuelle : ${eur(d)}</p><label>Montant remboursé à l’associé (€)<input id="pa" inputmode="decimal"></label><div class="err" id="pe2"></div><button class="btn pri" data-a="payok">Enregistrer</button><button class="btn" data-a="close">Annuler</button>${h.length?'<p class="lb" style="margin:22px 0 6px">Historique des remboursements</p>'+h.map(p=>`<div class="kv"><span>${p.adj?'Correction ':''}${p.date?fdate(p.date):'Avant l’historique'}</span><span>${eur(p.amount)}</span></div>`).join(''):''}`);
+}
+function baseSheet(){
+ sheet(`<h2>Capital de départ</h2><p class="lb" style="line-height:1.5">Somme que tu mets dans l’activité avant tout achat. Le capital actuel en découle automatiquement.</p><label>Capital de départ (€)<input id="bs" inputmode="decimal" value="${S.base||''}"></label><div class="err" id="be"></div><button class="btn pri" data-a="baseok">Enregistrer</button><button class="btn" data-a="close">Annuler</button>`);
+}
+
+/* Actions */
+const A={
+ tab:id=>{view=id;render();scrollTo(0,0)},
+ add:()=>{sheet(formH());bindForm()},
+ edit:id=>{const i=S.items.find(x=>x.id===id);if(i&&i.status==='EN VENTE'){sheet(formH(i));bindForm()}},
+ open:detail,sell:sellSheet,sellok:sellOk,del:delSheet,
+ delok:id=>{const d0=S.items.find(x=>x.id===id);if(d0&&d0.status==='VENDU')S.debt=Math.max(0,r2((S.debt||0)-d0.partner));S.items=S.items.filter(x=>x.id!==id);save();closeSheet();render();toast('Article supprimé')},
+ saveitem:saveItem,close:closeSheet,pay:paySheet,base:baseSheet,unlock,
+ payok:()=>{const v=num($('#pa').value),d=calc().debt;if(v===null||v<=0)return $('#pe2').textContent='Montant invalide.';if(v>d)return $('#pe2').textContent='Le montant dépasse la dette actuelle.';if(A.payok.b)return;A.payok.b=1;setTimeout(()=>A.payok.b=0,800);S.pays.push({id:uid(),amount:r2(v),date:today()});S.pay=paidTotal();S.debt=Math.max(0,r2((S.debt||0)-v));save();closeSheet();render();toast('Remboursement enregistré')},
+ baseok:()=>{const v=num($('#bs').value);if(v===null||v<0)return $('#be').textContent='Montant invalide.';S.base=v;save();closeSheet();render()},
+ lock:()=>{shown={d:0,c:0,p:0};showLock()},
+ editpaid:()=>sheet(`<h2>Montant déjà remboursé</h2><p class="lb" style="line-height:1.5">Total réellement versé à ton associé. La dette restante est recalculée automatiquement.</p><label>Total déjà remboursé (€)<input id="ep" inputmode="decimal" value="${paidTotal()}"></label><div class="err" id="ee"></div><button class="btn pri" data-a="editpaidok">Enregistrer</button><button class="btn" data-a="close">Annuler</button>`),
+ editpaidok:()=>{const v=num($('#ep').value);if(v===null||v<0)return $('#ee').textContent='Montant invalide.';const old=paidTotal(),nv=r2(v),delta=r2(nv-old),nd=Math.max(0,r2(calc().partner-nv));if(delta===0&&nd===(S.debt||0))return closeSheet();if(delta!==0)S.pays.push({id:uid(),amount:delta,date:today(),adj:true});S.pay=paidTotal();S.debt=nd;save();closeSheet();render();toast('Montant modifié')}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.id)});
+
+/* Installation sur l'écran d'accueil (icône + manifeste) */
+try{
+ const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+ x.fillStyle='#000';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.font='300 110px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('R',90,96);
+ const url=c.toDataURL('image/png');
+ const l=document.createElement('link');l.rel='apple-touch-icon';l.href=url;document.head.appendChild(l);
+ const m=document.createElement('link');m.rel='manifest';
+ m.href=URL.createObjectURL(new Blob([JSON.stringify({name:'Revente',short_name:'Revente',display:'standalone',background_color:'#000000',theme_color:'#000000',start_url:location.href.split('#')[0],icons:[{src:url,sizes:'180x180',type:'image/png'}]})],{type:'application/manifest+json'}));
+ document.head.appendChild(m);
+}catch(e){}
+
+if(!Array.isArray(S.pays)){S.pays=S.pay>0?[{id:'init',amount:r2(S.pay),date:null}]:[];S.pay=paidTotal();save()}
+if(typeof S.debt!=='number'){S.debt=Math.max(0,r2(S.items.filter(i=>i.status==='VENDU').reduce((t,i)=>t+i.partner,0)-paidTotal()));save()}
+showLock();
+</script>
+</body>
+</html>
